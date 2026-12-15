@@ -25,7 +25,7 @@ BarWidget {
 
   Process {
     id: probe
-    command: ["sh", "-c", "f=/sys/class/power_supply/BAT0; s=$(cat $f/status); p=$(cat $f/power_now); awk -v p=$p -v s=$s 'BEGIN{printf \"%s%.1f W\", (s==\"Charging\"?\"+\":\"\"), p/1000000}'"]
+    command: ["sh", "-c", "f=/sys/class/power_supply/BAT0; s=$(cat \"$f/status\"); p=$(cat \"$f/power_now\" 2>/dev/null); awk -v p=\"${p:-0}\" -v s=\"$s\" 'BEGIN{printf \"%s%.1f W\", (s==\"Charging\"?\"+\":\"\"), p/1000000}'"]
     stdout: StdioCollector {
       waitForEnd: true
       onStreamFinished: root.label = String(text).trim()
